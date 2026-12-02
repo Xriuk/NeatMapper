@@ -1,6 +1,6 @@
 # Changelog
 
-## [6.4.0] - Unreleased
+## [6.5.0] - Unreleased
 
 ### Changed
 
@@ -13,6 +13,13 @@
 ### Fixed
 
 - `CustomProjector`/`NestedProjector` now correctly creates `NestedProjectionContext` for nested projections.
+
+
+## [6.4.0] - 2026-08-04
+
+### Added
+
+- .NET 10.0 support.
 
 
 ## [6.3.0] - 2026-03-05

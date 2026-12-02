@@ -69,7 +69,7 @@ if(matcher.Match<Product, LimitedProductDto>(myProduct, myLimitedProductDto)){
 
 # CollectionMatcher
 
-Matchee collections by using another `IMatcher` to match elements. Different matching options are available, defined in `CollectionMatchersOptions`.
+Matches collections by using another `IMatcher` to match elements. Different matching options are available, defined in `CollectionMatchersOptions`.
 See also [CollectionMatchersOptions](/advanced-options/configuration#collectionmatchersoptions).
 
 ```csharp

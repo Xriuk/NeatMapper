@@ -10,6 +10,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+permissions:
+    id-token: write
+    contents: read
+
 jobs:
   # Build job
   build:
@@ -19,6 +23,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: Xriuk
       - name: Install .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -29,14 +38,15 @@ jobs:
             7.x
             8.x
             9.x
+            10.x
       - name: Build all projects
         run: dotnet build --configuration Release
       - name: Test all projects
         run: dotnet test --configuration Release --no-build
       - name: Publish NeatMapper core to Nuget
-        run: dotnet nuget push "src\NeatMapper\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{ secrets.API_KEY }} -sk ${{ secrets.API_KEY }}
+        run: dotnet nuget push "src\NeatMapper\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}}
       - name: Publish NeatMapper EF Core to Nuget
-        run: dotnet nuget push "src\NeatMapper.EntityFrameworkCore\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{ secrets.API_KEY }} -sk ${{ secrets.API_KEY }}
+        run: dotnet nuget push "src\NeatMapper.EntityFrameworkCore\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}}
       - name: Publish NeatMapper Transitive to Nuget
-        run: dotnet nuget push "src\NeatMapper.Transitive\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{ secrets.API_KEY }} -sk ${{ secrets.API_KEY }}
+        run: dotnet nuget push "src\NeatMapper.Transitive\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}}
       
