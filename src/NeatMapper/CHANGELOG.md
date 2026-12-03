@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.1] - 2026-12-03
+
+### Fixed
+
+- `ProjectionMapDelegate` nullability.
+
+
 ## [6.4.0] - 2026-08-04
 
 ### Added

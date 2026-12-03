@@ -44,9 +44,9 @@ jobs:
       - name: Test all projects
         run: dotnet test --configuration Release --no-build
       - name: Publish NeatMapper core to Nuget
-        run: dotnet nuget push "src\NeatMapper\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}}
+        run: dotnet nuget push "src\NeatMapper\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}} --skip-duplicate
       - name: Publish NeatMapper EF Core to Nuget
-        run: dotnet nuget push "src\NeatMapper.EntityFrameworkCore\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}}
+        run: dotnet nuget push "src\NeatMapper.EntityFrameworkCore\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}} --skip-duplicate
       - name: Publish NeatMapper Transitive to Nuget
-        run: dotnet nuget push "src\NeatMapper.Transitive\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}}
+        run: dotnet nuget push "src\NeatMapper.Transitive\bin\Release\*.symbols.nupkg" -s "https://api.nuget.org/v3/index.json" -k ${{steps.login.outputs.NUGET_API_KEY}} -sk ${{steps.login.outputs.NUGET_API_KEY}} --skip-duplicate
       

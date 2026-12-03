@@ -503,12 +503,12 @@ namespace NeatMapper.Tests.Projection {
 		[TestMethod]
 		public void ShouldProjectWithAdditionalMaps() {
 			var options = new CustomProjectionAdditionalMapsOptions();
-			options.AddMap<string, int>(c => s => s != null ? s.Length : 0);
+			options.AddMap<string, int>(c => s => s.Length);
 			var projector = new CustomProjector(null, options);
 
 			Assert.IsTrue(projector.CanProject<string, int>());
 
-			Expression<Func<string, int>> expr = s => s != null ? s.Length : 0;
+			Expression<Func<string, int>> expr = s => s.Length;
 			TestUtils.AssertExpressionsEqual(expr, projector.Project<string, int>());
 		}
 
