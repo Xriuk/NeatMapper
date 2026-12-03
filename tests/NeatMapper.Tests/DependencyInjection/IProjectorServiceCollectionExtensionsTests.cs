@@ -107,7 +107,7 @@ namespace NeatMapper.Tests.DependencyInjection {
 			var serviceCollection = new ServiceCollection();
 			serviceCollection.AddNeatMapper();
 			serviceCollection.Configure<CustomProjectionAdditionalMapsOptions>(o => {
-				o.AddMap<string, int>(c => s => s != null ? s.Length : 0);
+				o.AddMap<string, int>(c => s => s.Length);
 			});
 			using(var services = serviceCollection.BuildServiceProvider()) { 
 				var projector = services.GetRequiredService<IProjector>();

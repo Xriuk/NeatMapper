@@ -10,5 +10,5 @@ namespace NeatMapper {
 	/// <typeparam name="TDestination">Destination type.</typeparam>
 	/// <param name="context">Projection context, which allows nested projections, services retrieval via DI, ....</param>
 	/// <returns>The newly created object, may be null.</returns>
-	public delegate Expression<Func<TSource?, TDestination?>> ProjectionMapDelegate<TSource, TDestination>(ProjectionContext context);
+	public delegate Expression<Func<TSource, TDestination>> ProjectionMapDelegate<TSource, TDestination>(ProjectionContext context);
 }
